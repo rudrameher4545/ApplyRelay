@@ -2,9 +2,52 @@
 
 A local-first Chrome / Edge extension for filling application forms with your saved details, resume and photo, and preparing a personalized job or internship search prompt for Claude Code. The extension appears as **FillMyData** in the browser. Autofill and prompt generation run in the browser. Running the search requires access to Claude Code.
 
-**Version 1.5.0** adds shortlist import, duplicate checks, job-fit comparisons, résumé edit approval, and opt-in follow-up reminders.
+**Find opportunities. Review your answers. Keep every next step in view.**
 
-[Quick start](#quick-start) · [Screenshots](#screenshots) · [Application tracker](#application-tracker) · [Tests and ZIP](#run-the-checks-and-build-a-zip)
+Job seekers often repeat the same details across applications while tracking postings, follow-ups, and résumé changes in separate places. ApplyRelay brings those steps into a browser extension, with a review before details are filled and a local tracker for the search.
+
+[Quick start](#quick-start) · [Features](#features) · [Architecture](#architecture) · [Demo](#hackathon-demo) · [Screenshots](#screenshots) · [Development](#develop-and-verify)
+
+## Features
+
+| Feature | How to use it | What happens |
+| --- | --- | --- |
+| Profile and documents | Open the popup and select **Edit** | Save personal, education, career, custom answers, and up to six document types in browser storage. |
+| Review & Fill | Open a form and select **Review & Fill** | Preview matches and attachment names, choose entries, and fill selected empty fields. |
+| Site corrections | Choose a saved answer under **Needs review** and select **Remember** | Future reviews on that origin can reuse the mapping. |
+| Automatic filling | Enable a site or all-websites mode and grant access | Fill matching empty fields as forms appear, including dynamically added controls. |
+| Claude Code job hunt | Open **Job hunt with Claude Code**, set preferences, and copy the prompt | Claude Code can search accessible sources and return a shortlist for review. |
+| Shortlist import | Paste Claude's JSON under **Import shortlist** | Preview postings, review potential duplicates, and save selected roles. |
+| Application tracker | Open **Application tracker** | Track Saved, Applied, and Interview stages, notes, dates, and next actions. |
+| Job fit | Select **Fit & résumé** and compare a posting | See saved skill phrases found in the description and quoted requirements to check. |
+| Résumé review | Copy the tailoring prompt, paste Claude's edits, and approve lines | Copy a résumé containing the selected edits. |
+| Reminders | Enable **Browser reminders** in the tracker | Receive browser notifications for dated tasks, subject to browser and system settings. |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    User["User"] --> Popup["Extension popup"]
+    User --> Profile["Profile and documents"]
+    User --> Tracker["Application tracker"]
+    User --> Hunt["Opportunity hunt"]
+    Profile <--> Storage[("Chrome local storage")]
+    Tracker <--> Storage
+    Hunt <--> Storage
+    Popup -->|user starts review| Content["Form matcher and fill scripts"]
+    Content <--> Form["Current website form"]
+    Storage -->|profile data for review| Popup
+    Storage -->|enabled sites only| Worker["Extension service worker"]
+    Worker -->|permitted automatic fill| Content
+    Tracker -->|dated tasks| Worker
+    Worker -->|if reminders enabled| Notice["Browser notification"]
+    Hunt -->|copy or download prompt| User
+    User -->|paste prompt| Claude["Claude Code session"]
+    Claude -->|JSON shortlist for user review| User
+    User -->|paste selected results| Tracker
+```
+
+The job-search prompt runs when the user pastes it into their Claude Code session. The tracker imports JSON that the user supplies. Fit comparison uses saved skill phrases and the text of a job description.
 
 ## Quick start
 
@@ -193,6 +236,16 @@ Runtime code is plain JavaScript, HTML and CSS with Manifest V3. Current [TypeSa
 | `dist/` and `test-results/` | Generated ZIP and browser screenshots. |
 
 Development checks require Node.js 20 or newer. Packaging requires Python 3. Chrome can load the extension directly without either tool.
+
+## Hackathon demo
+
+The demo uses fictional profile details and a local form, so it can run without a live job board.
+
+1. Start the local form server using the command below. Save a sample name, email, skills such as `React, Python`, and a custom **Student ID** in the profile.
+2. Open the sample form, select **Review & Fill**, and map **Enrollment No.** to the Student ID. Uncheck an entry, fill the selected fields, and show the preserved existing answer.
+3. Save the page as a sample application. Set its status to **Applied** and show the suggested follow-up in **Next actions**.
+4. Open **Import shortlist** and paste the example JSON from [Import and check a shortlist](#import-and-check-a-shortlist). Preview and save the sample role. Open **Fit & résumé** to compare the example description with your saved skills.
+5. Open **Opportunity hunt**, choose preferences, and generate the Claude Code prompt. Show the copy, download, and import actions. A live search needs a signed-in Claude Code session and available web tools.
 
 ### Try the local demo
 
