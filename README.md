@@ -1,6 +1,6 @@
-# FillMyData
+# ApplyRelay
 
-A local-first Chrome / Edge extension for filling application forms with your saved details, resume and photo, and preparing a personalized job or internship search prompt for Claude Code. Autofill and prompt generation run in the browser. Running the search requires access to Claude Code.
+A local-first Chrome / Edge extension for filling application forms with your saved details, resume and photo, and preparing a personalized job or internship search prompt for Claude Code. The extension appears as **FillMyData** in the browser. Autofill and prompt generation run in the browser. Running the search requires access to Claude Code.
 
 **Version 1.5.0** adds shortlist import, duplicate checks, job-fit comparisons, résumé edit approval, and opt-in follow-up reminders.
 
@@ -11,8 +11,8 @@ A local-first Chrome / Edge extension for filling application forms with your sa
 Use Chrome or Edge 120 or newer. Clone this repository, or use **Code → Download ZIP** on GitHub and extract the source.
 
 ```sh
-git clone https://github.com/rudrameher4545/FillMYDATA.git
-cd FillMYDATA
+git clone https://github.com/rudrameher4545/ApplyRelay.git
+cd ApplyRelay
 ```
 
 1. Open `chrome://extensions` or `edge://extensions` and turn on **Developer mode**.
