@@ -24,7 +24,10 @@
             <h1>Application tracker</h1>
             <p class="lead">Track where you’ve applied and what to do next.</p>
           </div>
-          <button id="new-job" class="button primary" type="button">Add application</button>
+          <div class="tracker-actions">
+            <button id="open-import" class="button secondary" type="button">Import shortlist</button>
+            <button id="new-job" class="button primary" type="button">Add application</button>
+          </div>
         </header>
         <p id="tracker-status" role="status"></p>
         <section id="job-editor" aria-labelledby="editor-title" hidden>
@@ -34,10 +37,17 @@
               <label class="field">Role<input name="role" required maxlength="150"></label>
               <label class="field">Company<input name="company" required maxlength="150"></label>
               <label class="field">Posting link<input name="url" type="url" maxlength="4096" required></label>
+              <label class="field">Location<input name="location" maxlength="150"></label>
               <label class="field"><span id="stage-label">Status</span><select name="stage" aria-labelledby="stage-label"></select></label>
               <label class="field">Next action<input name="action" maxlength="180"></label>
               <label class="field">Action due date<input name="due" type="date"></label>
+              <label class="field tracker-notes">Posting description<textarea name="description" rows="3" maxlength="12000"></textarea></label>
               <label class="field tracker-notes">Notes<textarea name="notes" rows="3" maxlength="4000"></textarea></label>
+            </div>
+            <div id="duplicate-warning" class="tracker-message" hidden>
+              <p id="duplicate-text"></p>
+              <button id="existing-job" type="button" class="text-button">Open existing application</button>
+              <label id="unique-job"><input type="checkbox" id="confirm-distinct"> This is a different opening</label>
             </div>
             <div class="tracker-actions">
               <button class="button primary" type="submit">Save application</button>
@@ -46,8 +56,47 @@
             </div>
           </form>
         </section>
+        <section id="shortlist-panel" class="tracker-panel" aria-labelledby="shortlist-title" hidden>
+          <header class="tracker-heading">
+            <h2 id="shortlist-title" tabindex="-1">Import a Claude Code shortlist</h2>
+            <button id="close-import" class="text-button" type="button">Close import</button>
+          </header>
+          <label class="field">Shortlist JSON<textarea id="shortlist-json" rows="5" maxlength="200000" placeholder='{"jobs":[{"role":"Developer","company":"Example","url":"https://example.com/jobs/1"}]}'></textarea></label>
+          <div class="tracker-actions">
+            <button id="preview-import" class="button secondary" type="button">Preview shortlist</button>
+            <button id="save-import" class="button primary" type="button" disabled>Save selected postings</button>
+          </div>
+          <ul id="shortlist-preview" class="tracker-list"></ul>
+        </section>
+        <section id="job-tools" class="tracker-panel" aria-labelledby="job-tools-title" hidden>
+          <header class="tracker-heading">
+            <div><h2 id="job-tools-title" tabindex="-1">Application workspace</h2><p id="job-tools-label" class="lead"></p></div>
+            <button id="close-tools" type="button" class="text-button">Close workspace</button>
+          </header>
+          <label class="field">Job description<textarea id="fit-description" rows="5" maxlength="12000"></textarea></label>
+          <div class="tracker-actions">
+            <button id="compare-fit" class="button secondary" type="button">Compare with my skills</button>
+          </div>
+          <div id="fit-results" class="fit-results" aria-live="polite" hidden></div>
+          <details class="resume-tools">
+            <summary>Résumé tailoring review</summary>
+            <p class="lead">Paste your résumé text and copy a Claude Code prompt. Paste the JSON edits back here, then approve the lines you want to use.</p>
+            <label class="field">Original résumé<textarea id="resume-source" rows="6" maxlength="20000"></textarea></label>
+            <button id="copy-tailoring" class="button secondary" type="button">Copy résumé tailoring prompt</button>
+            <label class="field">Claude Code edits JSON<textarea id="resume-edits" rows="5" maxlength="200000"></textarea></label>
+            <div class="tracker-actions">
+              <button id="preview-edits" class="button secondary" type="button">Preview résumé edits</button>
+              <button id="copy-approved" class="button primary" type="button" disabled>Copy approved résumé</button>
+            </div>
+            <div id="resume-preview" class="tracker-list"></div>
+            <label id="approved-output" class="field" hidden>Reviewed résumé<textarea id="reviewed-resume" rows="6" readonly></textarea></label>
+          </details>
+        </section>
         <section class="tracker-queue" aria-labelledby="queue-title">
-          <h2 id="queue-title" tabindex="-1">Next actions</h2>
+          <header class="tracker-heading">
+            <h2 id="queue-title" tabindex="-1">Next actions</h2>
+            <label class="tracker-check"><input id="reminders" type="checkbox" disabled> Browser reminders at 9 AM local time</label>
+          </header>
           <ul id="action-queue"></ul>
         </section>
         <section aria-labelledby="pipeline-title">
@@ -57,6 +106,6 @@
       </div>
     </main>
   </div>
-  <script src="pages/applications.js"></script>
+  <script type="module" src="pages/applications.js"></script>
 </body>
 </html>

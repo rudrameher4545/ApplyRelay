@@ -2,6 +2,10 @@
 
 A local-first Chrome / Edge extension for filling application forms with your saved details, resume and photo, and preparing a personalized job or internship search prompt for Claude Code. Autofill and prompt generation run in the browser. Running the search requires access to Claude Code.
 
+**Version 1.5.0** adds shortlist import, duplicate checks, job-fit comparisons, résumé edit approval, and opt-in follow-up reminders.
+
+[Quick start](#quick-start) · [Screenshots](#screenshots) · [Application tracker](#application-tracker) · [Tests and ZIP](#run-the-checks-and-build-a-zip)
+
 ## Quick start
 
 Use Chrome or Edge 120 or newer. Clone this repository, or use **Code → Download ZIP** on GitHub and extract the source.
@@ -21,6 +25,30 @@ Installing the unpacked extension takes no build step. Use a signed-in Claude Co
 ## Update an installed copy
 
 Keep the folder Chrome originally loaded so it can reuse your saved profile. If Chrome loaded this project's `extension/` folder, click **Reload** on the FillMyData card. If Chrome loaded an extracted ZIP, replace the files in that folder with the new ZIP contents and click **Reload**.
+
+## Screenshots
+
+Captured in Chromium using sample profiles, postings, and Claude Code response fixtures.
+
+![Application tracker with saved, applied, and interview stages plus dated follow-ups](docs/screenshots/04-tracker-and-reminders.png)
+
+<details>
+<summary>Review &amp; Fill and shortlist import</summary>
+
+![Review & Fill popup with a résumé attachment unchecked](docs/screenshots/01-review-and-fill.png)
+
+![Shortlist import preview with duplicate postings flagged](docs/screenshots/02-shortlist-and-duplicates.png)
+
+</details>
+
+<details>
+<summary>Job fit, résumé review, and Claude Code hunt</summary>
+
+![Job-fit evidence and side-by-side résumé edits with one edit approved](docs/screenshots/03-job-fit-and-resume-review.png)
+
+![Claude Code job-search plan with prompt copy, download, and shortlist import](docs/screenshots/05-claude-code-hunt.png)
+
+</details>
 
 ## Use
 
@@ -66,6 +94,36 @@ Choose **Save this application** in the popup to open the tracker with the curre
 
 The **Next actions** queue puts dated tasks first and flags overdue ones. Changing a stage suggests the next action, and moving to **Applied** proposes a follow-up date one week out when no date is set. Edit the action and due date or mark the task **Done**. **Copy draft** prepares a follow-up or interview reply. **Copy Claude Code prompt** prepares a stage-specific prompt using the role, company and stage. Start a Claude Code session in your terminal and paste the prompt there.
 
+### Import and check a shortlist
+
+The hunt prompt asks Claude Code to finish with a JSON block containing verified postings. Copy that block into **Application tracker → Import shortlist**, choose **Preview shortlist**, then select the postings you want to save.
+
+```json
+{
+  "jobs": [
+    {
+      "role": "Frontend intern",
+      "company": "Example Company",
+      "url": "https://example.com/jobs/123",
+      "location": "Pune",
+      "description": "Required skills:\nReact\nKubernetes"
+    }
+  ]
+}
+```
+
+Matching posting links are flagged, including common tracking variations. When the role and company match across different links, the tracker flags a possible duplicate and lets you keep a distinct opening.
+
+### Compare fit and review résumé edits
+
+Open **Fit & résumé** on a tracked application. Paste the posting description if it is missing, then choose **Compare with my skills**. The comparison checks exact skill phrases from your saved profile and quotes posting text under skills found, required skills to check, and eligibility to verify.
+
+Under **Résumé tailoring review**, paste your résumé text and choose **Copy résumé tailoring prompt**. Paste the prompt into Claude Code, then bring its JSON edits back to **Preview résumé edits**. Select the proposed lines you want and use **Copy approved résumé**. Unselected lines remain as written. The source text and edit preview stay in the open tracker page until you choose to share or copy them.
+
+### Enable follow-up reminders
+
+Turn on **Browser reminders** under **Next actions**. Dated tasks are scheduled for **9 AM browser-local time**. If the browser is closed or sleeping at that time, it can deliver overdue reminders when it resumes. Click a reminder to open the application. Browser and operating-system notification settings control whether alerts appear.
+
 The tracker and remembered site mappings stay in browser storage. The profile JSON backup covers profile data, documents and hunt preferences. **Delete all saved data** clears the tracker and mappings too.
 
 ## Job & internship hunts
@@ -92,7 +150,7 @@ flowchart TD
     Access -->|No| Fallback["Return targeted queries or ask for listing links or text"]
     Research --> Review["Review sources, skill gaps and application talking points"]
     Fallback --> Review
-    Review --> Save["Open a promising posting and save it to the tracker"]
+    Review --> Save["Import and approve verified postings or save one manually"]
     Save --> Saved["Saved"]
     Saved --> Applied["Applied"]
     Applied --> Interview["Interview"]
@@ -106,7 +164,7 @@ Hunt preferences are included in JSON backups. Older backups remain importable. 
 
 Details, files and hunt preferences are kept in this browser’s extension storage, without cloud sync, analytics or external API calls. Review the text before sending it in Claude Code. Storage is not encrypted by the extension. Backups contain readable personal information and file contents. Uninstalling removes the browser’s stored extension data; export a backup if you need to keep it.
 
-The extension requests `storage` and `unlimitedStorage` for profiles and files. `activeTab` and `scripting` let the popup scan and fill the current tab when you use **Review & Fill**. Persistent access is optional and requested when you turn on automatic filling. The service worker checks site settings and permissions before handing saved data to an automatic-fill script. The extension keeps Claude Code prompts local until you copy or download them and send them yourself.
+The extension requests `storage` and `unlimitedStorage` for profiles and files. `activeTab` and `scripting` let the popup scan and fill the current tab when you use **Review & Fill**. Persistent access is optional and requested when you turn on automatic filling. The service worker checks site settings and permissions before handing saved data to an automatic-fill script. `alarms` and `notifications` support reminders, which are off until enabled in the tracker. The extension keeps Claude Code prompts local until you copy or download them and send them yourself.
 
 ## Supported forms and limits
 
@@ -130,6 +188,7 @@ Runtime code is plain JavaScript, HTML and CSS with Manifest V3. Current [TypeSa
 | `extension/pages/` | Popup, profile, application tracker, prompt generation and styles. |
 | `extension/shared/` | Profile schema and autofill controls shared by screens. |
 | `extension/icons/` | Extension icons. |
+| `docs/screenshots/` | Screenshots captured with sample data. |
 | `scripts/` and `tests/` | Packaging, unit tests and the Chromium test fixture. |
 | `dist/` and `test-results/` | Generated ZIP and browser screenshots. |
 
@@ -158,7 +217,9 @@ npm run test:browser
 npm run package
 ```
 
-`npm test` checks matching, specificity, custom aliases, dropdown selection, country coverage, hunt validation, generated constraints and career-context privacy. The browser suite loads a disposable copy as a real Chromium extension and checks profile persistence, files, preservation of existing answers, protected fields, auto filling after reload, dynamic controls, dependent dropdowns, disabling a site, responsive layout and popup rendering. It also checks the hunt setup, required preferences, country search, saved hunt preferences, internship/job prompts, clipboard copying and its failure fallback, and downloading the exact prompt as Markdown. Live searches in Claude Code require a signed-in session with web access. HTTP/HTTPS host access is pre-granted in the disposable test manifest; the global-mode switch is tested across two origins, including disabling, per-site fallback, immediate re-enabling and popup synchronization. Native permission dialogs and third-party production forms need manual testing. Screenshots are written to `test-results/`.
+`npm test` checks form matching, dropdown selection, hunt validation and privacy, shortlist parsing, duplicate detection, fit evidence, approved résumé edits, and reminder logic.
+
+The Chromium suite verifies selective filling, document uploads, site corrections, profile persistence, responsive pages, local shortlist import, duplicate warnings, fit and résumé review, reminder scheduling, Claude Code prompt copy, and Markdown download. It uses a disposable browser profile and a local form fixture. Live Claude Code searches, operating-system notification delivery, native permission dialogs, and third-party production forms require separate checks. Test screenshots are written to `test-results/`.
 
 `npm run package` creates `dist/FillMyData.zip`. Extract it before choosing **Load unpacked**. The ZIP contains the extension files only.
 

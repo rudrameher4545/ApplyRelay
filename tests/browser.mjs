@@ -146,6 +146,69 @@ try {
  await mobileTracker.close();
  await tracker.getByRole('button', { name: 'Mark action done for Example Company' }).click();
  await tracker.getByText('No next actions yet.').waitFor();
+ await tracker.getByRole('button', { name: 'Import shortlist' }).click();
+ const jobs = [
+  { role: 'Frontend intern', company: 'Example Company', url: origin + '/?utm_source=listing' },
+  { role: 'Frontend intern', company: 'Example Company', url: 'https://board.example.test/posting/123' },
+  { role: 'UI developer', company: 'Green Company', location: 'Pune', url: origin + '/jobs/42', description: 'Required skills:\n- React\n- Kubernetes\n- Must hold work authorization in India' },
+  { role: 'Data analyst', company: 'Blue Company', url: origin + '/jobs/43' }
+ ];
+ await tracker.getByLabel('Shortlist JSON').fill(JSON.stringify({ jobs }));
+ await tracker.getByRole('button', { name: 'Preview shortlist' }).click();
+ const duplicates = tracker.getByRole('checkbox', { name: 'Frontend intern · Example Company', exact: true });
+ assert.equal(await duplicates.first().isDisabled(), true);
+ assert.equal(await duplicates.last().isChecked(), false);
+ await tracker.getByRole('checkbox', { name: 'Data analyst · Blue Company' }).uncheck();
+ await tracker.getByRole('button', { name: 'Save selected postings' }).click();
+ await tracker.getByRole('status').filter({ hasText: 'Saved 1 posting.' }).waitFor();
+ const imported = tracker.locator('.tracker-stage li').filter({ hasText: 'UI developer' });
+ await imported.getByRole('button', { name: 'Fit & résumé' }).click();
+ await tracker.getByRole('button', { name: 'Compare with my skills' }).click();
+ await tracker.getByText('React — React', { exact: true }).waitFor();
+ await tracker.getByText('Kubernetes', { exact: true }).waitFor();
+ await tracker.getByText('Must hold work authorization in India', { exact: true }).waitFor();
+ await tracker.getByText('Résumé tailoring review', { exact: true }).click();
+ await tracker.getByLabel('Original résumé').fill('Built a dashboard\nWrote tests');
+ await tracker.evaluate(() => {
+   Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.copiedText = text; } }, configurable: true });
+ });
+ await tracker.getByRole('button', { name: 'Copy résumé tailoring prompt' }).click();
+ await tracker.getByRole('status').filter({ hasText: 'Résumé prompt copied' }).waitFor();
+ assert.match(await tracker.evaluate(() => window.copiedText), /resumeLines/);
+ await tracker.getByLabel('Claude Code edits JSON').fill(JSON.stringify({ edits: [
+  { line: 1, before: 'Built a dashboard', after: 'Built a project dashboard' },
+  { line: 2, before: 'Wrote tests', after: 'Created tests' }
+ ] }));
+ await tracker.getByRole('button', { name: 'Preview résumé edits' }).click();
+ await tracker.getByRole('checkbox', { name: 'Approve edit to line 2' }).check();
+ await tracker.getByRole('button', { name: 'Copy approved résumé' }).click();
+ await tracker.getByRole('status').filter({ hasText: 'Reviewed résumé copied.' }).waitFor();
+ assert.equal(await tracker.getByLabel('Reviewed résumé').inputValue(), 'Built a dashboard\nCreated tests');
+ await tracker.screenshot({ path: 'test-results/tracker-workspace.png', fullPage: true });
+ await tracker.getByRole('button', { name: 'Close workspace' }).click();
+ await tracker.getByRole('button', { name: 'Add application' }).click();
+ await tracker.getByLabel('Role', { exact: true }).fill('UI developer');
+ await tracker.getByLabel('Company', { exact: true }).fill('Green Company');
+ await tracker.getByLabel('Posting link').fill(origin + '/jobs/42?utm_medium=test');
+ await tracker.getByRole('button', { name: 'Save application', exact: true }).click();
+ await tracker.getByRole('status').filter({ hasText: 'Review the matching application' }).waitFor();
+ await tracker.getByRole('button', { name: 'Open existing application' }).click();
+ await tracker.getByRole('heading', { name: 'Edit application' }).waitFor();
+ await tracker.getByLabel('Action due date').fill('2090-01-01');
+ await tracker.getByRole('button', { name: 'Save application', exact: true }).click();
+ await tracker.getByRole('status').filter({ hasText: 'Application saved.' }).waitFor();
+ await tracker.getByRole('checkbox', { name: 'Browser reminders at 9 AM local time' }).check();
+ const alarm = await worker.evaluate(async () => {
+  for (let attempt = 0; attempt < 30; attempt++) {
+   const saved = await chrome.alarms.get('application-reminders');
+   if (saved) return saved;
+   await new Promise(resolve => setTimeout(resolve, 100));
+  }
+  return null;
+ });
+ assert.equal(alarm?.scheduledTime, new Date('2090-01-01T09:00:00').getTime());
+ await tracker.getByRole('checkbox', { name: 'Browser reminders at 9 AM local time' }).uncheck();
+
  await popup.locator('#auto').check();
  await popup.getByRole('status').filter({ hasText: 'Automatic filling enabled for this site' }).waitFor();
  await page.reload(); await page.waitForFunction(() => document.querySelector('[name=first_name]').value === 'Asha');
@@ -262,5 +325,5 @@ try {
  const { huntPreferences } = await worker.evaluate(() => chrome.storage.local.get('huntPreferences'));
  assert.deepEqual(huntPreferences, backup.huntPreferences);
  assert.deepEqual(errors, []);
- console.log('PASS: profile persistence, document upload, reviewed selective filling, site corrections, application tracker, protected fields, dynamic autofill, global/site controls, popup synchronization, responsive layout, hunt validation, country search, preference persistence, private prompt generation, internship/job flows and Claude Code clipboard and Markdown download.');
+ console.log('PASS: profile persistence, document upload, reviewed selective filling, site corrections, application tracker, shortlist import, duplicate detection, fit comparison, résumé review, reminder scheduling, protected fields, dynamic autofill, global/site controls, popup synchronization, responsive layout, hunt validation, country search, preference persistence, private prompt generation, internship/job flows and Claude Code clipboard and Markdown download.');
 } finally { await context?.close(); server.close(); secondServer.close(); await rm(userDir, { recursive: true, force: true }); }

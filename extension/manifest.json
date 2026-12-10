@@ -1,21 +1,23 @@
 {
   "manifest_version": 3,
   "name": "FillMyData — Your details, filled",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Review and fill applications, track interviews, and generate personalized job-search prompts for Claude Code.",
   "minimum_chrome_version": "120",
   "permissions": [
     "storage",
     "activeTab",
     "scripting",
-    "unlimitedStorage"
+    "unlimitedStorage",
+    "alarms",
+    "notifications"
   ],
   "optional_host_permissions": [
     "https://*/*",
     "http://*/*"
   ],
   "background": {
-    "service_worker": "background.js",
+    "service_worker": "background-entry.js",
     "type": "module"
   },
   "action": {
