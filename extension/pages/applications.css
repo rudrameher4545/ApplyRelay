@@ -1,0 +1,147 @@
+.tracker {
+  max-width: 1150px;
+  padding-bottom: 48px;
+}
+
+.tracker-nav {
+  margin-top: 32px;
+}
+
+.tracker-heading, .tracker-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tracker-heading .lead {
+  color: #50685c;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+#tracker-status {
+  min-height: 1.4em;
+  line-height: 1.4;
+  margin: 12px 0 18px;
+  color: #416052;
+}
+
+#tracker-status.error {
+  color: #a03337;
+}
+
+#job-editor {
+  background: white;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 28px;
+}
+
+.tracker-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.tracker select {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #aab6a7;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.tracker-notes {
+  grid-column: 1 / -1;
+}
+
+.tracker-actions {
+  justify-content: start;
+}
+
+.tracker-queue {
+  margin-bottom: 32px;
+}
+
+#action-queue, .tracker-stage ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+
+#action-queue li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#action-queue li button {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.task-details small {
+  display: block;
+}
+
+#action-queue .due-overdue {
+  color: #9c3438;
+  font-weight: 650;
+}
+
+#job-pipeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 16px;
+}
+
+.tracker-stage h3 {
+  font-size: 14px;
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #95ae8d;
+}
+
+.tracker-stage li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.tracker-stage p, #action-queue small, .tracker-empty {
+  color: #50685c;
+  margin: 4px 0;
+  font-size: 12px;
+}
+
+.tracker-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 9px;
+}
+
+.tracker a.text-button:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .tracker-nav { margin-top: 10px; }
+  #job-pipeline { grid-template-columns: 1fr; gap: 18px; }
+}
+
+@media (max-width: 480px) {
+  .tracker-fields { grid-template-columns: 1fr; }
+  #job-editor { padding: 14px; }
+}

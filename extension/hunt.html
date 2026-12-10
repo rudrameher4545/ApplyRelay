@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opportunity hunt · FillMyData</title><link rel="stylesheet" href="pages/style.css"><link rel="stylesheet" href="pages/hunt.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="options.html"><span class="brand-mark">f<span>↗</span></span>FillMyData<span class="brand-dot">.</span></a>
+      <p class="nav-label">YOUR WORKSPACE</p>
+      <nav aria-label="Workspace"><a class="nav-item" href="options.html"><span class="nav-index">01</span>Your profile</a><a class="nav-item active" href="hunt.html" aria-current="page"><span class="nav-index">02</span>Opportunity hunt</a><a class="nav-item" href="applications.html">Application tracker</a><a class="nav-item" href="#claude-code">Claude Code setup</a></nav>
+      <div class="sidebar-bottom"><span class="local-dot"></span><div><strong>Your next chapter</strong><small>Start with what makes you, you.</small></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><span>Your personal opportunity workspace</span><span class="local-badge">● &nbsp; Powered by your skills</span></header>
+      <div class="workspace hunt-workspace">
+        <div class="page-heading"><div><p class="eyebrow">A LITTLE DIRECTION. A LOT OF POSSIBILITY.</p><h1>Your next thing.<br>Let’s go find it<span>.</span></h1><p class="lead">Your interests, your skills, your kind of work.<br>Turn them into a job-search prompt for Claude Code.</p></div><span class="hunt-art" aria-hidden="true">↗<span>OPEN TO WHAT’S NEXT</span></span></div>
+        <div class="hunt-choices" aria-label="Choose a hunt">
+          <button type="button" class="hunt-choice" data-kind="internship" aria-pressed="false"><span class="choice-icon" aria-hidden="true">✳</span><span><strong>Hunt internships</strong><small>Build experience. Find your starting point.</small></span><span aria-hidden="true">↗</span></button>
+          <button type="button" class="hunt-choice" data-kind="job" aria-pressed="false"><span class="choice-icon" aria-hidden="true">↗</span><span><strong>Hunt jobs</strong><small>Put your skills to work, somewhere you fit.</small></span><span aria-hidden="true">↗</span></button>
+        </div>
+        <p id="hunt-status" class="muted" role="status" aria-live="polite">Choose a hunt to set your preferences. Nothing is sent automatically.</p>
+        <form id="hunt-form" hidden>
+          <div class="section-heading"><div><p class="eyebrow">01 / MAKE IT YOURS</p><h2 id="setup-title" tabindex="-1">Before we start</h2><p>Tell Claude Code what a good opportunity looks like.</p></div><span class="optional-tag">All six preferences required</span></div>
+          <div class="fields-grid">
+            <label class="field">What are you interested in?<textarea id="hunt-interests" required maxlength="5000" placeholder="e.g. Climate tech, useful AI tools, building products people love"></textarea></label>
+            <label class="field">What skills do you have?<textarea id="hunt-skills" required maxlength="5000" placeholder="e.g. Python, React, user research, writing"></textarea></label>
+            <label class="field wide">What work would you like to do?<input id="hunt-roles" required maxlength="5000" placeholder="e.g. Frontend developer, product design, data analyst"></label>
+            <div class="field country-field"><label for="hunt-country">Country</label><input type="search" id="country-search" placeholder="Search countries by name or code…" aria-label="Search countries" aria-controls="hunt-country" autocomplete="off"><select id="hunt-country" required aria-describedby="country-results"><option value="">Choose a country</option></select><small id="country-results" aria-live="polite"></small></div>
+            <div class="preference-stack"><label class="field">Which type of company?<select id="hunt-company" required><option value="">Select company type</option></select></label><label class="field">Where would you like to work?<select id="hunt-work-mode" required><option value="">Select work arrangement</option></select></label></div>
+          </div>
+          <fieldset class="search-sources"><legend>Where should Claude Code look?</legend><p class="muted">Choose the public sources Claude Code should search when it has web access.</p><div id="hunt-sources" class="source-choices"></div></fieldset>
+          <label class="check-option career-option"><input type="checkbox" id="include-career"><span>Include my saved career context<small>Education, experience, projects, certifications, availability and work authorization. Contact details and files are excluded.</small></span></label>
+          <details id="career-context" hidden><summary>Preview included career details</summary><pre id="career-preview"></pre></details>
+          <div class="save-bar"><p>Preferences stay in this browser.<br>Review the generated prompt before sharing it.</p><button class="button primary" id="build-flow" type="submit">Generate Claude Code prompt <span>↗</span></button></div>
+        </form>
+        <section id="hunt-result" hidden aria-labelledby="flow-title">
+          <div class="section-heading"><div><p class="eyebrow">02 / YOUR AGENT’S GAME PLAN</p><h2 id="flow-title" tabindex="-1">A flow built around you.</h2><p id="flow-summary"></p></div><button id="edit-hunt" type="button" class="text-button">Edit preferences ↗</button></div>
+          <ol id="flow-steps" class="flow-steps"></ol>
+          <div class="prompt-heading"><h3>Your Claude Code prompt</h3><span class="local-badge">Ready to review</span></div>
+          <label class="visually-hidden" for="hunt-prompt">Generated Claude Code prompt</label><textarea id="hunt-prompt" class="hunt-prompt" readonly spellcheck="false"></textarea>
+          <div class="handoff-actions">
+            <button class="button primary" id="copy-prompt" type="button">Copy Claude Code prompt</button>
+            <button class="button secondary" id="download-prompt" type="button">Download prompt (.md)</button>
+          </div>
+          <p class="muted" id="handoff-status" role="status"></p>
+          <p class="muted">Open a terminal, run <code>claude</code>, and paste the prompt into the Claude Code session.</p>
+        </section>
+        <section id="claude-code" class="claude-section" aria-labelledby="claude-title">
+          <h2 id="claude-title">Run your search in Claude Code</h2>
+          <ol class="claude-steps">
+            <li>Install and sign in to Claude Code using the <a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener noreferrer">official quickstart</a>.</li>
+            <li>Run <code>claude</code> in your terminal. Copy the generated prompt into the session and send it.</li>
+            <li>Review Claude’s sources and shortlist. Add promising listings to your application tracker.</li>
+          </ol>
+          <p class="muted">If web search is unavailable, the prompt asks Claude for targeted queries or for listing links and text you can provide.</p>
+        </section>
+        <footer>FillMyData <span>•</span> A little less searching in circles.</footer>
+      </div>
+    </main>
+  </div>
+  <script src="pages/hunt-flow.js"></script><script src="pages/hunt.js"></script>
+</body>
+</html>

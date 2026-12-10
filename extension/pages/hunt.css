@@ -1,0 +1,22 @@
+.hunt-workspace{max-width:1160px}.hunt-art{width:150px;height:150px;border:1px solid #dce5d2;border-radius:50%;display:flex;align-items:center;justify-content:center;font:90px Georgia,serif;color:#698655;background:#f0f4e8;position:relative;flex-shrink:0;margin-right:12px}.hunt-art span{position:absolute;bottom:24px;font:7px -apple-system,sans-serif;letter-spacing:1.3px}.hunt-choices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:36px 0 16px}.hunt-choice{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:12px;padding:23px 20px;text-align:left;background:#fff;min-width:0}.hunt-choice:hover,.hunt-choice[aria-pressed=true]{border-color:#8aa574;background:#f0f5e9}.choice-icon{display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#eaf1e2;border-radius:9px;width:40px;height:44px;font-size:26px;color:#708b5f}.hunt-choice>span:nth-child(2){flex:1}.hunt-choice strong{font-size:14px;font-weight:600}.hunt-choice small{display:block;font-size:10px;line-height:1.6;color:var(--muted);margin-top:8px}.hunt-choice>span:last-child{font-size:19px;color:#8aa175}#hunt-status{font-size:11px;min-height:20px;margin:0 0 32px}#hunt-form,#hunt-result{border-top:1px solid var(--line);padding-top:32px}select{width:100%;min-width:0;background:#fff;border:1px solid #dfe5da;border-radius:7px;padding:12px 14px;color:var(--ink);font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;outline-offset:4px}select:focus{outline:2px solid #a6c28f;border-color:transparent}select option{padding:7px 9px;border-radius:3px}select option:checked{background:#e2ebd9;color:#294f3e}.country-field small{color:var(--muted);font-size:10px;font-weight:400;min-height:12px}.preference-stack{display:flex;flex-direction:column;gap:24px}.search-sources{padding:0;border:0;margin:26px 0}.search-sources legend{font-size:11px;font-weight:550}.search-sources .muted{font-size:11px;margin:9px 0 14px}.source-choices{display:flex;flex-wrap:wrap;gap:10px}.check-option{display:flex;gap:9px;align-items:center;font-size:11px;cursor:pointer}.source-choices .check-option{border:1px solid var(--line);border-radius:7px;padding:12px;background:#fff}input[type=checkbox]{width:15px;height:15px;accent-color:var(--green);flex-shrink:0}.career-option{align-items:flex-start;line-height:1.7}.career-option input{margin-top:3px}.career-option small{display:block;color:var(--muted);font-size:10px;font-weight:400}.hunt-workspace details{margin:15px 0;color:var(--muted);font-size:11px}.hunt-workspace pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4e9;padding:15px;border-radius:7px;line-height:1.7}.flow-steps{padding:0;margin:0 0 26px;list-style:none;counter-reset:flow;display:grid;gap:10px}.flow-steps li{counter-increment:flow;display:flex;gap:17px;background:#fff;padding:18px;border:1px solid var(--line);border-radius:9px}.flow-steps li:before{content:counter(flow,decimal-leading-zero);color:#759164;font-size:11px;padding-top:2px}.flow-steps strong{font-size:12px}.flow-steps p{font-size:11px;color:var(--muted);line-height:1.7;margin:6px 0 0;overflow-wrap:anywhere}.prompt-heading{display:flex;justify-content:space-between;gap:14px;align-items:center}.hunt-prompt{height:290px;font:11px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;background:#f5f7f0;overflow-wrap:anywhere}.handoff-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.hunt-workspace .muted{line-height:1.8}@media(max-width:1050px){.hunt-art{width:110px;height:110px;font-size:65px;margin:0}.hunt-art span{font-size:5px;bottom:18px}.hunt-choice{padding:18px 14px;gap:11px}.hunt-choice small{font-size:9px}}@media(max-width:680px){.hunt-art{display:none}.hunt-choices{grid-template-columns:1fr;gap:10px;margin-top:26px}.hunt-choice small{font-size:10px}.hunt-workspace .optional-tag{white-space:normal;text-align:right;max-width:80px}.handoff-actions .primary{width:100%;justify-content:space-between}.hunt-workspace .save-bar{align-items:flex-start;flex-direction:column}.hunt-workspace .save-bar p{max-width:none;margin:0}.hunt-workspace .save-bar button{width:100%;justify-content:space-between}}
+
+.claude-section {
+  margin-top: 35px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 20px;
+}
+.claude-steps {
+  padding-left: 22px;
+  line-height: 1.8;
+}
+.claude-steps a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.claude-steps code, .hunt-workspace .muted code {
+  background: var(--soft);
+  padding: 1px 4px;
+  border-radius: 3px;
+}

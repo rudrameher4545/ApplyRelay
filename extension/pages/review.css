@@ -1,0 +1,125 @@
+#review {
+  margin: 0 0 14px;
+}
+
+#review-groups {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.review-open .eyebrow, .review-open h1 {
+  display: none;
+}
+
+.review-open .popup-body {
+  padding: 17px 20px;
+}
+
+.review-open .popup-profile {
+  margin-top: 12px;
+  padding: 10px 0;
+}
+
+.review-open #status {
+  min-height: 0;
+  margin: 8px 0 12px;
+}
+
+.review-group {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+
+.review-rows {
+  max-height: 142px;
+  overflow: auto;
+  scrollbar-color: #9eb79b var(--soft);
+}
+
+.review-group summary {
+  cursor: pointer;
+  padding: 9px 10px;
+  font-weight: 650;
+}
+
+.review-row {
+  display: grid;
+  gap: 5px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.review-choice {
+  display: flex;
+  align-items: start;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.review-choice input {
+  accent-color: var(--green);
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  margin: 2px 0 0;
+  padding: 0;
+}
+
+.review-choice + .review-detail {
+  padding-left: 21px;
+}
+
+.review-detail {
+  display: block;
+  color: #50685c;
+  font-size: 12px;
+  white-space: pre-wrap;
+  max-height: 4em;
+  overflow: auto;
+}
+
+.review-mapping {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.review-mapping select {
+  flex: 1 1 125px;
+  min-width: 0;
+  width: 100%;
+  padding: 5px;
+  border: 1px solid #a4b1a5;
+  border-radius: 5px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+
+.application-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.application-links a:hover {
+  text-decoration: underline;
+}
+
+.forget-mapping {
+  justify-self: start;
+}
+
+.popup #status {
+  color: #50685c;
+}
+
+.popup #status.error {
+  color: #9c3438;
+}

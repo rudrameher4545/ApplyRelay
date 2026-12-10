@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Example application · FillMyData test</title><style>body{font:16px system-ui;margin:40px;max-width:800px;background:#fafbf8;color:#203b35}form{display:grid;grid-template-columns:1fr 1fr;gap:20px}label{display:grid;gap:8px}input,select,textarea{padding:12px;border:1px solid #ccc;border-radius:6px}h1{font:40px Georgia}button{padding:15px}#password,#consent{display:block}</style><h1>Your next opportunity.</h1><p>A sample application for testing saved details and documents.</p><form id="application">
+<label>First name<input name="first_name" autocomplete="given-name"></label><label>Last name<input name="last_name"></label>
+<label>Email address<input type="email" name="email"></label><label>Phone number<input name="mobile" type="tel"></label>
+<label>College name<input name="college"></label><label>CGPA<input name="cgpa" type="number" step="0.01"></label>
+<label>Current year of study<select name="currentYear"><option value="">Choose year</option><option>3</option><option>4</option></select></label>
+<label>Country<select name="country"><option value="">Select country</option><option value="IN">India</option><option value="US">United States</option></select></label>
+<label>State<select name="state"><option value="">Select state</option></select></label>
+<label>Short bio<textarea name="bio"></textarea></label><label>LinkedIn profile<input name="linkedin" type="url"></label>
+<label>Student ID<input name="studentId"></label><label>Enrollment No.<input name="enrollment"></label><label>Resume<input id="resume" type="file" accept=".pdf"></label><label>Profile photo<input id="photo" type="file" accept="image/*"></label>
+<label>Email address<input id="existing" value="existing@example.test"></label><label>Father first name<input id="father"></label>
+<label>Password<input id="password" type="password"></label><label><input id="consent" type="checkbox">I agree to the terms</label><input id="trap" type="hidden" name="email"><button>Submit application</button></form>

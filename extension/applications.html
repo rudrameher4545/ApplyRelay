@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application tracker · FillMyData</title>
+  <link rel="stylesheet" href="pages/style.css">
+  <link rel="stylesheet" href="pages/applications.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="options.html"><span class="brand-mark">f<span>↗</span></span>FillMyData<span class="brand-dot">.</span></a>
+      <nav class="tracker-nav" aria-label="Workspace">
+        <a class="nav-item" href="options.html">Your profile</a>
+        <a class="nav-item" href="hunt.html">Opportunity hunt</a>
+        <a class="nav-item active" href="applications.html" aria-current="page">Application tracker</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="workspace tracker">
+        <header class="tracker-heading">
+          <div>
+            <h1>Application tracker</h1>
+            <p class="lead">Track where you’ve applied and what to do next.</p>
+          </div>
+          <button id="new-job" class="button primary" type="button">Add application</button>
+        </header>
+        <p id="tracker-status" role="status"></p>
+        <section id="job-editor" aria-labelledby="editor-title" hidden>
+          <h2 id="editor-title" tabindex="-1">Add application</h2>
+          <form id="job-form">
+            <div class="tracker-fields">
+              <label class="field">Role<input name="role" required maxlength="150"></label>
+              <label class="field">Company<input name="company" required maxlength="150"></label>
+              <label class="field">Posting link<input name="url" type="url" maxlength="4096" required></label>
+              <label class="field"><span id="stage-label">Status</span><select name="stage" aria-labelledby="stage-label"></select></label>
+              <label class="field">Next action<input name="action" maxlength="180"></label>
+              <label class="field">Action due date<input name="due" type="date"></label>
+              <label class="field tracker-notes">Notes<textarea name="notes" rows="3" maxlength="4000"></textarea></label>
+            </div>
+            <div class="tracker-actions">
+              <button class="button primary" type="submit">Save application</button>
+              <button id="cancel-job" class="button secondary" type="button">Cancel</button>
+              <button id="delete-job" class="text-button danger" type="button" hidden>Delete application</button>
+            </div>
+          </form>
+        </section>
+        <section class="tracker-queue" aria-labelledby="queue-title">
+          <h2 id="queue-title" tabindex="-1">Next actions</h2>
+          <ul id="action-queue"></ul>
+        </section>
+        <section aria-labelledby="pipeline-title">
+          <h2 id="pipeline-title">Pipeline</h2>
+          <div id="job-pipeline"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="pages/applications.js"></script>
+</body>
+</html>
